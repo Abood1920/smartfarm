@@ -4,7 +4,7 @@ window.fetch=function(u,o){u=String(u);
  if(u.indexOf('/data')==0){if(C&&Date.now()-CT<15000)return Promise.resolve({json:function(){return Promise.resolve(C)}});
   return _f(TS+'&_='+Date.now()).then(function(r){return r.json()}).then(function(j){var f=(j.feeds||[]).filter(function(x){return x.field1!=null}).pop();if(!f)throw new Error('no data');
    var t=+f.field1,h=+f.field2,sp=+f.field3||0,on=+f.field5==1,q=String(f.status||'').split('|');
-   C={t:t,h:h,ts:LV[lv(t)],fan:on?1:0,sp:sp,mode:null,ms:null,demo:0,hot:t>=25,wet:h>=70,on:25,rh:70,up:0,wh:0,cr:q.length>=4?[q[0],q[1],q[2]]:['1,4','2,3','3'],tf:q.length>=6?[q[4].split(',').map(Number),q[5].split(',').map(Number)]:null};CT=Date.now();
+   C={t:t,h:h,ts:LV[lv(t)],fan:on?1:0,sp:sp,mode:null,ms:null,demo:0,hot:t>=25,wet:h>=70,on:25,rh:70,up:0,wh:0,cr:q.length>=4?[q[0],q[1],q[2]]:['6,7,1','8,9,2','10,2,4'],tf:q.length>=6?[q[4].split(',').map(Number),q[5].split(',').map(Number)]:null};CT=Date.now();
    return {json:function(){return Promise.resolve(C)}}})}
  if(u.indexOf('/cmd')==0||u.indexOf('/admin')==0)return Promise.resolve({ok:false});
  return _f(u,o)};
@@ -89,7 +89,7 @@ function fan(i,svg,bar,on,sp,extra){$(i).textContent=(on?'Fan '+sp+'%':'Fan off'
 function dec(){var d=(Date.now()/864e5)-10957.5,r=Math.PI/180,g=(357.529+0.98560028*d)*r,q=280.459+0.98564736*d,L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*r,e=(23.439-0.00000036*d)*r;return Math.asin(Math.sin(e)*Math.sin(L))}
 function dl(lat){var x=-Math.tan(lat*Math.PI/180)*Math.tan(dec());return x>=1?0:x<=-1?24:2*Math.acos(x)*180/Math.PI/15}
 function lights(al){[['jl',21.49,'Jeddah'],['fl',47.99,'Freiburg'],['xl',69.65,'Tromsø']].forEach(function(c){var h=dl(c[1]),e=$(c[0]);e.textContent='☀️ Daylight '+(h<0.1?'0':h.toFixed(1))+' h · '+(h<0.1?'POLAR NIGHT – full grow lights':h<10?'grow lights: supplement':'natural light OK');e.className='dlt'+(h<0.1?' pn':'');if(h<0.1)al.push(['w','🌑 '+c[2]+': polar night – grow lights on'])})}
-var CR=[['',''],['\u{1F345}','Tomato'],['\u{1F353}','Strawberry'],['\u{1F34A}','Orange'],['\u{1F33F}','Basil'],['\u{1F351}','Peach'],['\u{1F334}','Date palm']],ADM=null;
+var CR=[['',''],['\u{1F345}','Tomato'],['\u{1F353}','Strawberry'],['\u{1F34A}','Orange'],['\u{1F33F}','Basil'],['\u{1F351}','Peach'],['\u{1F334}','Date palm'],['\u{1F96D}','Mango'],['\u{1F347}','Grapes'],['\u{1F352}','Cherry'],['\u{1FAD0}','Blueberry']],ADM=null;
 function lockClick(){if(ADM){ADM=null;document.body.classList.remove('adm');$('lk').innerHTML='\u{1F512} Admin';$('vo').textContent='View only';return}$('aer').textContent='';$('mdl').classList.add('op');$('au').focus()}
 function login(){var u=$('au').value.trim().toLowerCase(),p=$('ap').value.trim();fetch('/admin?check=1&u='+encodeURIComponent(u)+'&p='+encodeURIComponent(p)).then(function(r){if(r.ok){ADM={u:u,p:p};$('ap').value='';document.body.classList.add('adm');$('mdl').classList.remove('op');$('lk').innerHTML='\u{1F513} Log out';$('vo').textContent='Admin mode · editing crops';crops(true)}else $('aer').textContent='Wrong username or password'}).catch(function(){$('aer').textContent='Board not reachable'})}
 function listOf(k){var s=(L&&L.cr)?L.cr[k]:'';return s?s.split(',').map(Number).filter(function(i){return i>0&&i<CR.length}):[]}
