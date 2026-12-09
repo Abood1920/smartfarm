@@ -282,7 +282,7 @@ en:{unit:'Unit',u_all:'Overall',f_all:'All',f_c:'Urgent',f_w:'Warning',f_i:'Info
  urg:'URGENT on JED-01 – board LEDs flashing until someone on site taps “I intervened”',urg2:'Urgent on JED-01 was handled on site',
  ovw:'Overview · all units',crof:'Crops',cr_all:'Crops · all units',avg:'average of {n} crops',noc:'No crops in this unit',health:'Crop health',ex:'Excellent',good:'Good',fair:'Fair',poor:'Poor',
  live:'live',twin:'digital twin',fanon:'Fan {s}%',fanoff:'Fan off',heat:'heater needed',simn:'Simulated from live weather + the same control logic',tin:'Temperature',hin:'Humidity',
- crops:['','Tomato','Strawberry','Lettuce','Basil','Cucumber','Date palm'],vo:'View only · control on site'},
+ crops:['','Tomato','Strawberry','Orange','Basil','Peach','Date palm'],vo:'View only · control on site'},
 ar:{unit:'الوحدة',u_all:'الكل',f_all:'الكل',f_c:'عاجل',f_w:'تحذير',f_i:'معلومة',f_g:'إيجابي',alerts:'التنبيهات',noal:'لا توجد تنبيهات في هذا التصنيف',allok:'كل شي تمام',
  a_hot:'جدة حارة: {t}° – المروحة {s}%',a_warm:'جدة دافئة: {t}° – تبريد {s}%',a_ideal:'{c}: المناخ ضمن النطاق المثالي',a_wet:'جدة رطبة: {h}%',
  a_cold:'{c}: بارد {t}° – يُنصح بالتدفئة',a_fwet:'{c}: رطوبة {h}% – تهوية {s}%',a_fhot:'{c}: دافئ {t}° – تبريد {s}%',a_pol:'{c}: ليل قطبي، 0 ساعة ضوء – تشغيل لمبات النمو',
@@ -290,7 +290,7 @@ ar:{unit:'الوحدة',u_all:'الكل',f_all:'الكل',f_c:'عاجل',f_w:'ت
  urg:'عاجل في JED-01 – لمبات البورد تومض حتى يضغط أحد في الموقع «تم التدخل»',urg2:'تم التعامل مع العاجل في JED-01 من الموقع',
  ovw:'نظرة عامة · كل الوحدات',crof:'المحاصيل',cr_all:'المحاصيل · كل الوحدات',avg:'متوسط {n} محاصيل',noc:'لا توجد محاصيل في هذه الوحدة',health:'صحة النبات',ex:'ممتازة',good:'جيدة',fair:'مقبولة',poor:'ضعيفة',
  live:'مباشر',twin:'توأم رقمي',fanon:'المروحة {s}%',fanoff:'المروحة طافية',heat:'يحتاج تدفئة',simn:'محاكاة من الطقس الحي + نفس منطق التحكم',tin:'الحرارة',hin:'الرطوبة',
- crops:['','طماطم','فراولة','خس','ريحان','خيار','نخيل'],vo:'مشاهدة فقط · التحكم من الموقع'},
+ crops:['','طماطم','فراولة','برتقال','ريحان','خوخ','نخيل'],vo:'مشاهدة فقط · التحكم من الموقع'},
 de:{unit:'Einheit',u_all:'Gesamt',f_all:'Alle',f_c:'Dringend',f_w:'Warnung',f_i:'Info',f_g:'Positiv',alerts:'Meldungen',noal:'Keine Meldungen in diesem Filter',allok:'Alles in Ordnung',
  a_hot:'Jeddah heiß: {t}°C – Lüfter {s}%',a_warm:'Jeddah warm: {t}°C – Kühlung {s}%',a_ideal:'{c}: Klima im Idealbereich',a_wet:'Jeddah feucht: {h}%',
  a_cold:'{c} kalt: {t}°C – Heizen empfohlen',a_fwet:'{c} feucht: {h}% – Lüftung {s}%',a_fhot:'{c} warm: {t}°C – Kühlung {s}%',a_pol:'{c}: Polarnacht, 0 h Tageslicht – Pflanzenlampen an',
@@ -298,9 +298,9 @@ de:{unit:'Einheit',u_all:'Gesamt',f_all:'Alle',f_c:'Dringend',f_w:'Warnung',f_i:
  urg:'DRINGEND in JED-01 – Board-LEDs blinken, bis jemand vor Ort „Eingegriffen“ tippt',urg2:'Dringender Fall in JED-01 wurde vor Ort erledigt',
  ovw:'Überblick · alle Einheiten',crof:'Kulturen',cr_all:'Kulturen · alle Einheiten',avg:'Mittel aus {n} Kulturen',noc:'Keine Kulturen in dieser Einheit',health:'Pflanzengesundheit',ex:'Sehr gut',good:'Gut',fair:'Mittel',poor:'Schlecht',
  live:'live',twin:'digitaler Zwilling',fanon:'Lüfter {s}%',fanoff:'Lüfter aus',heat:'Heizung nötig',simn:'Simuliert aus Live-Wetter + gleicher Regellogik',tin:'Temperatur',hin:'Luftfeuchte',
- crops:['','Tomate','Erdbeere','Salat','Basilikum','Gurke','Dattelpalme'],vo:'Nur Ansicht · Steuerung vor Ort'}};
+ crops:['','Tomate','Erdbeere','Orange','Basilikum','Pfirsich','Dattelpalme'],vo:'Nur Ansicht · Steuerung vor Ort'}};
 for(var _l in NEW)for(var _k in NEW[_l])TX[_l][_k]=NEW[_l][_k];
-var CROP=[{},{e:'\u{1F345}',t:[21,27],h:[60,80]},{e:'\u{1F353}',t:[15,26],h:[60,75]},{e:'\u{1F96C}',t:[15,22],h:[50,70]},{e:'\u{1F33F}',t:[20,28],h:[40,60]},{e:'\u{1F952}',t:[20,30],h:[60,85]},{e:'\u{1F334}',t:[24,40],h:[10,45]}];
+var CROP=[{},{e:'\u{1F345}',t:[21,27],h:[60,80]},{e:'\u{1F353}',t:[15,26],h:[60,75]},{e:'\u{1F34A}',t:[18,30],h:[50,70]},{e:'\u{1F33F}',t:[20,28],h:[40,60]},{e:'\u{1F351}',t:[18,27],h:[50,70]},{e:'\u{1F334}',t:[24,40],h:[10,45]}];
 var U='all',AF='all',GD=null;try{U=localStorage.getItem('sfU')||'all'}catch(e){}
 var SN={j:'jed',f:'fr',t:'tro'},SI={j:0,f:1,t:2},SL={j:21.49,f:47.99,t:69.65},SC={j:'sa',f:'de',t:'no'};
 function FL(k){return '<img class="fl s" alt="'+SC[k].toUpperCase()+'" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+SC[k]+'.svg">'}
