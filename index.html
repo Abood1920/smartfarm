@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1410">
+<title>SMART FARM · Live</title>
+<meta name="description" content="Live dashboard of the SMART FARM ESP32 node (EEEE 207 Team 5, University of Jeddah) via ThingSpeak.">
+<style>:root{--bg:#0b1410;--card:#14211a;--line:#24362c;--txt:#eaf5ee;--mut:#8fa898;--acc:#5fd17a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--txt);font-family:-apple-system,system-ui,"SF Arabic","Geeza Pro","Segoe UI",Helvetica,Arial,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+.wrap{max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:#9fd8ad;margin-bottom:4px}.brand b{color:var(--txt)}
+.logo{width:30px;height:30px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:10px}
+h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.flags{font-size:26px;line-height:1;letter-spacing:4px;text-align:end}
+.conn{font-size:12px;color:var(--mut);margin-top:8px;text-align:end;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#e5534b;display:inline-block;margin-inline-end:6px;vertical-align:middle}
+.dot.ok{background:var(--acc);box-shadow:0 0 0 0 rgba(95,209,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,209,122,0)}100%{box-shadow:0 0 0 0 rgba(95,209,122,0)}}
+.lang{display:flex;gap:6px;margin-bottom:12px}
+.lang button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:10px 0;font-size:14px;font-weight:600;cursor:pointer}
+.lang button.act{background:var(--acc);color:#05210f;border-color:var(--acc)}
+.loc{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#17301f 0%,#0f2216 60%,#1b2a12 100%);border:1px solid #2c4a35}
+.pin{width:26px;height:26px;fill:#ff5a4f;flex:none;filter:drop-shadow(0 0 6px rgba(255,90,79,.5))}
+.lc1{font-weight:700;font-size:16px}.lc2{font-size:12px;color:var(--mut);margin-top:2px}
+.lc3{margin-inline-start:auto;text-align:end;font-size:11px;color:#9fd8ad;line-height:1.4;direction:ltr}
+.live{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#173f24;color:#5fd17a;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.wide{grid-column:1/3}
+.lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:clamp(34px,10vw,46px);font-weight:700;line-height:1.1;margin-top:4px;direction:ltr;text-align:start}.big small{font-size:19px;color:var(--mut)}
+.pill{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#334;color:#fff}
+.bar{position:relative;height:12px;border-radius:6px;margin:12px 0 4px;direction:ltr;background:linear-gradient(90deg,#3b82f6,#38bdf8,#5fd17a,#a3e635,#facc15,#fb923c,#ef4444)}
+.mk{position:absolute;top:-5px;width:4px;height:22px;background:#fff;border-radius:2px;box-shadow:0 0 6px #000;transition:left .6s;left:0}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);direction:ltr}
+.fanrow{display:flex;align-items:center;gap:14px}
+.fan{width:58px;height:58px;flex:none}.spin{animation:sp 1s linear infinite;transform-origin:50% 50%}@keyframes sp{to{transform:rotate(360deg)}}
+.fs{font-size:26px;font-weight:800}.fm{font-size:13px;color:var(--mut);margin-top:2px}
+.spbar{height:8px;border-radius:4px;background:#0f1a14;margin-top:12px;overflow:hidden;direction:ltr}
+.spbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fd17a,#facc15,#ef4444);transition:width .6s}
+.leds{display:flex;justify-content:space-around;margin-top:8px}
+.led{text-align:center;font-size:12px;color:var(--mut)}
+.led i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 6px;background:#2a2a2a;border:2px solid #333}
+.led.r.on i{background:#ff3b30;box-shadow:0 0 14px #ff3b30}.led.g.on i{background:#34c759;box-shadow:0 0 14px #34c759}.led.y.on i{background:#ffd60a;box-shadow:0 0 14px #ffd60a}
+.blink i{animation:bl .6s infinite}@keyframes bl{50%{opacity:.25}}
+.fig{position:relative;height:200px;margin-top:10px;direction:ltr}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.st{background:#0f1a14;border-radius:12px;padding:10px 12px}.st b{display:block;font-size:20px;direction:ltr;text-align:start}.st span{font-size:12px;color:var(--mut)}
+.wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.city{background:#0f1a14;border-radius:14px;padding:12px}
+.cn{font-weight:700;font-size:15px}.cw{display:flex;align-items:center;gap:8px;margin-top:6px}.ci{font-size:28px}.cdeg{font-size:26px;font-weight:700;direction:ltr}.cd{font-size:12px;color:var(--mut);margin-top:4px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-height:1.6}.foot a{color:#9fd8ad}
+.wait{text-align:center;color:var(--mut);padding:30px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap" id="app">
+  <div class="brand"><svg class="logo" viewBox="0 0 40 40"><path d="M13 36V18" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><path d="M13 18c-6-1-9 2-10 5 3-3 6-3 10-5zm0 0c6-1 9 2 10 5-3-3-6-3-10-5zm0 0c-3-5-7-6-10-5 4 0 7 2 10 5zm0 0c3-5 7-6 10-5-4 0-7 2-10 5z" fill="#5fd17a"/><path d="M29 36V10l-7 9h4l-5 7h5l-5 7h16l-5-7h5l-5-7h4z" fill="#2f8f57"/></svg><span><b>NAKHLA &amp; TANNE</b> AgriTech</span></div>
+  <div class="top">
+    <div><h1>SMART FARM</h1><div class="sub">EEEE 207 · Team 5 · NODE JED-01</div></div>
+    <div><div class="flags">🇸🇦 🇩🇪</div><div class="conn"><span class="dot" id="dot"></span><span id="conn">…</span></div></div>
+  </div>
+  <div class="lang"><button data-l="de">Deutsch</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
+  <div class="loc">
+    <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+    <div><div class="lc1" data-t="city">Jeddah</div><div class="lc2" data-t="where">Greenhouse node · Saudi Arabia</div></div>
+    <div class="lc3"><span class="live" data-t="live">LIVE · CLOUD</span><br>21.49°N 39.19°E</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="lbl" data-t="temp">Temperature</div><div class="big"><span id="t">--</span><small>°C</small></div><span class="pill" id="ts">--</span></div>
+    <div class="card"><div class="lbl" data-t="hum">Humidity</div><div class="big"><span id="h">--</span><small>%</small></div><span class="pill" id="hs">--</span></div>
+    <div class="card wide"><div class="lbl" data-t="scale">Temperature scale</div><div class="bar"><div class="mk" id="mk"></div></div><div class="scale"><span>10°</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35°</span></div></div>
+    <div class="card wide">
+      <div class="fanrow">
+        <svg class="fan" viewBox="0 0 60 60"><g id="blades"><g fill="#5fd17a"><ellipse cx="30" cy="16" rx="7" ry="13"/><ellipse cx="30" cy="16" rx="7" ry="13" transform="rotate(120 30 30)"/><ellipse cx="30" cy="16" rx="7" ry="13" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="5" fill="#0b1410" stroke="#5fd17a" stroke-width="2"/></g></svg>
+        <div><div class="lbl" data-t="fan">Fan</div><div class="fs" id="fs">--</div><div class="fm" id="fm"></div></div>
+      </div>
+      <div class="spbar"><i id="sp"></i></div>
+    </div>
+    <div class="card wide"><div class="lbl" data-t="leds">LEDs on the board</div>
+      <div class="leds"><div class="led r" id="lt"><i></i><span data-t="lt">Temp</span></div><div class="led g" id="lf"><i></i><span data-t="lf">Fan</span></div><div class="led y" id="lh"><i></i><span data-t="lh">Humidity</span></div></div>
+    </div>
+    <div class="card wide"><div class="lbl" data-t="hist">Last 30 minutes</div>
+      <div class="fig"><canvas id="ch"></canvas></div>
+      <div class="leg"><span><i style="background:#ff6b5e"></i><span data-t="temp">Temperature</span></span><span><i style="background:#5ab8ff"></i><span data-t="hum">Humidity</span></span></div>
+      <div class="stats">
+        <div class="st"><b id="tmm">--</b><span data-t="tmm">Temp min / max</span></div>
+        <div class="st"><b id="hmm">--</b><span data-t="hmm">Humidity min / max</span></div>
+        <div class="st"><b id="fon">--</b><span data-t="fon">Fan running</span></div>
+        <div class="st"><b id="n">--</b><span data-t="n">Readings</span></div>
+      </div>
+    </div>
+    <div class="card wide"><div class="lbl" data-t="wx">Weather outside</div>
+      <div class="wx">
+        <div class="city"><div class="cn">🇸🇦 <span data-t="jed">Jeddah</span></div><div class="cw"><span class="ci" id="wi0">·</span><span class="cdeg" id="wt0">--</span></div><div class="cd" id="wd0"></div></div>
+        <div class="city"><div class="cn">🇩🇪 Freiburg</div><div class="cw"><span class="ci" id="wi1">·</span><span class="cdeg" id="wt1">--</span></div><div class="cd" id="wd1"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span data-t="foot">Live data from the ESP32 via ThingSpeak · updates every 20 s</span><br><span id="upd"></span></div>
+</div>
+<script>(function(){
+var CH=3614390, URL='https://api.thingspeak.com/channels/'+CH+'/feeds.json?minutes=30&results=120';
+var TX={
+en:{city:'Jeddah',where:'Greenhouse node · Saudi Arabia',live:'LIVE · CLOUD',temp:'Temperature',hum:'Humidity',scale:'Temperature scale',fan:'Fan',leds:'LEDs on the board',lt:'Temp',lf:'Fan',lh:'Humidity',hist:'Last 30 minutes',tmm:'Temp min / max',hmm:'Humidity min / max',fon:'Fan running',n:'Readings',wx:'Weather outside',jed:'Jeddah',foot:'Live data from the ESP32 via ThingSpeak · updates every 20 s',on:'RUNNING',off:'OFF',auto:'Auto: temperature',idle:'Waiting for heat',online:'Online',offline:'Board offline',wait:'Waiting for data',ago:'Last reading',s:'s ago',m:'min ago',L:['COLD','COLD/NORMAL','NORMAL','NORMAL/WARM','WARM','WARM/HOT','HOT'],H:['DRY','OK','HUMID'],wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Storm'},feels:'Wind'},
+ar:{city:'جدة',where:'وحدة البيت المحمي · السعودية',live:'مباشر · سحابي',temp:'الحرارة',hum:'الرطوبة',scale:'مقياس الحرارة',fan:'المروحة',leds:'لمبات البورد',lt:'الحرارة',lf:'المروحة',lh:'الرطوبة',hist:'آخر 30 دقيقة',tmm:'أقل / أعلى حرارة',hmm:'أقل / أعلى رطوبة',fon:'تشغيل المروحة',n:'القراءات',wx:'الطقس بالخارج',jed:'جدة',foot:'بيانات مباشرة من ESP32 عبر ThingSpeak · تتحدث كل 20 ثانية',on:'شغالة',off:'طافية',auto:'تلقائي: حسب الحرارة',idle:'بانتظار ارتفاع الحرارة',online:'متصل',offline:'البورد غير متصل',wait:'بانتظار البيانات',ago:'آخر قراءة',s:'ث',m:'د',L:['بارد','بارد/معتدل','معتدل','معتدل/دافئ','دافئ','دافئ/حار','حار'],H:['جاف','مناسب','رطب'],wc:{0:'صافي',1:'صافي غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',51:'رذاذ',61:'مطر',63:'مطر',65:'مطر غزير',71:'ثلج',80:'زخات',95:'عاصفة'},feels:'الرياح'},
+de:{city:'Dschidda',where:'Gewächshaus-Knoten · Saudi-Arabien',live:'LIVE · CLOUD',temp:'Temperatur',hum:'Luftfeuchte',scale:'Temperaturskala',fan:'Lüfter',leds:'LEDs auf der Platine',lt:'Temp',lf:'Lüfter',lh:'Feuchte',hist:'Letzte 30 Minuten',tmm:'Temp min / max',hmm:'Feuchte min / max',fon:'Lüfter an',n:'Messungen',wx:'Wetter draußen',jed:'Dschidda',foot:'Live-Daten vom ESP32 über ThingSpeak · alle 20 s',on:'LÄUFT',off:'AUS',auto:'Auto: Temperatur',idle:'Wartet auf Wärme',online:'Online',offline:'Platine offline',wait:'Warte auf Daten',ago:'Letzte Messung',s:'s',m:'min',L:['KALT','KALT/NORMAL','NORMAL','NORMAL/WARM','WARM','WARM/HEISS','HEISS'],H:['TROCKEN','OK','FEUCHT'],wc:{0:'Klar',1:'Überwiegend klar',2:'Teils bewölkt',3:'Bewölkt',45:'Nebel',51:'Niesel',61:'Regen',63:'Regen',65:'Starkregen',71:'Schnee',80:'Schauer',95:'Gewitter'},feels:'Wind'}};
+var LC=['#3b82f6','#38bdf8','#5fd17a','#a3e635','#facc15','#fb923c','#ef4444'];
+var lang='ar',feeds=[],wx=[null,null];
+try{lang=localStorage.getItem('sfl')||'ar'}catch(e){}
+function $(i){return document.getElementById(i)}
+function T(){return TX[lang]}
+function lvl(t){return t<16?0:t<20?1:t<23?2:t<25?3:t<27.5?4:t<29?5:6}
+function hl(h){return h<30?0:h<70?1:2}
+function num(v){var x=parseFloat(v);return isNaN(x)?null:x}
+function setLang(l){lang=l;try{localStorage.setItem('sfl',l)}catch(e){}
+  document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
+  var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].classList.toggle('act',b[i].getAttribute('data-l')==l);
+  var e=document.querySelectorAll('[data-t]');for(var j=0;j<e.length;j++){var k=e[j].getAttribute('data-t');if(T()[k])e[j].textContent=T()[k]}
+  render();renderWx()}
+function render(){
+  var tx=T(),last=null;
+  for(var i=feeds.length-1;i>=0;i--){if(num(feeds[i].field1)!=null){last=feeds[i];break}}
+  if(!last){$('conn').textContent=tx.wait;$('dot').className='dot';return}
+  var t=num(last.field1),h=num(last.field2),sp=num(last.field3)||0,on=num(last.field5)==1,L=lvl(t),age=(Date.now()-new Date(last.created_at))/1000;
+  var online=age<90;$('dot').className='dot'+(online?' ok':'');$('conn').textContent=online?tx.online:tx.offline;
+  $('t').textContent=t.toFixed(1);$('h').textContent=Math.round(h);
+  $('ts').textContent=tx.L[L];$('ts').style.background=LC[L];$('ts').style.color=L>=2&&L<=4?'#10200f':'#fff';
+  var H=hl(h);$('hs').textContent=tx.H[H];$('hs').style.background=['#fb923c','#3fb466','#3b82f6'][H];
+  $('mk').style.left=Math.max(0,Math.min(100,(t-10)/25*100))+'%';
+  $('fs').innerHTML=on?(tx.on+' · <bdi dir="ltr">'+sp+'%</bdi>'):tx.off;$('fm').textContent=on?tx.auto:tx.idle;$('sp').style.width=(on?sp:0)+'%';
+  $('blades').setAttribute('class',on?'spin':'');
+  $('lt').className='led r'+(t>=25?' on':'')+(L==6?' blink':'');$('lf').className='led g'+(on?' on':'');$('lh').className='led y'+(h>=70?' on':'');
+  var ts=[],hs=[],fo=0;for(var k=0;k<feeds.length;k++){var a=num(feeds[k].field1),b=num(feeds[k].field2);if(a!=null){ts.push(a);hs.push(b)}if(num(feeds[k].field5)==1)fo++}
+  $('tmm').textContent=Math.min.apply(0,ts).toFixed(1)+' / '+Math.max.apply(0,ts).toFixed(1)+'°';
+  $('hmm').textContent=Math.round(Math.min.apply(0,hs))+' / '+Math.round(Math.max.apply(0,hs))+'%';
+  $('fon').textContent=Math.round(fo/feeds.length*100)+'%';$('n').textContent=feeds.length;
+  $('upd').textContent=tx.ago+': '+(age<60?Math.round(age)+' '+tx.s:Math.round(age/60)+' '+tx.m)+' · '+new Date(last.created_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  draw()}
+function draw(){
+  var c=$('ch'),W=c.clientWidth,Hh=c.clientHeight,dpr=window.devicePixelRatio||1;if(!W)return;
+  c.width=W*dpr;c.height=Hh*dpr;var g=c.getContext('2d');g.direction='ltr';g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);
+  var pts=feeds.filter(function(f){return num(f.field1)!=null});if(pts.length<2)return;
+  var t0=new Date(pts[0].created_at).getTime(),t1=new Date(pts[pts.length-1].created_at).getTime()||t0+1;
+  var pad=28,top=10,bot=Hh-20;
+  function line(key,col,lo,side){var vs=pts.map(function(p){return num(p[key])});var mn=Math.min.apply(0,vs),mx=Math.max.apply(0,vs);if(mx-mn<lo){var m=(mx+mn)/2;mn=m-lo/2;mx=m+lo/2}
+    g.strokeStyle=col;g.lineWidth=2.2;g.lineJoin='round';g.beginPath();
+    pts.forEach(function(p,i){var x=pad+(new Date(p.created_at).getTime()-t0)/(t1-t0||1)*(W-2*pad),y=bot-(num(p[key])-mn)/(mx-mn)*(bot-top);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    g.fillStyle=col;g.font='11px system-ui';g.textAlign=side?'right':'left';g.fillText(mx.toFixed(1),side?W-2:2,top+8);g.fillText(mn.toFixed(1),side?W-2:2,bot)}
+  g.strokeStyle='#24362c';g.lineWidth=1;for(var i=0;i<4;i++){var y=top+i*(bot-top)/3;g.beginPath();g.moveTo(pad,y);g.lineTo(W-pad,y);g.stroke()}
+  line('field1','#ff6b5e',2,0);line('field2','#5ab8ff',6,1);
+  g.fillStyle='#8fa898';g.font='11px system-ui';g.textAlign='left';var f=function(t){return new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+  g.fillText(f(t0),pad,Hh-4);g.textAlign='right';g.fillText(f(t1),W-pad,Hh-4)}
+function load(){var x=new XMLHttpRequest();x.open('GET',URL+'&_='+Date.now());x.onload=function(){try{feeds=JSON.parse(x.responseText).feeds||[];render()}catch(e){}};x.onerror=function(){$('dot').className='dot'};x.send()}
+var ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',71:'❄️',80:'🌦️',95:'⛈️'};
+function near(o,c){var k=Object.keys(o).map(Number).filter(function(n){return n<=c}).pop();return o[k==null?0:k]}
+function renderWx(){for(var i=0;i<2;i++){var w=wx[i];if(!w)continue;$('wi'+i).textContent=near(ICON,w.weather_code);$('wt'+i).textContent=Math.round(w.temperature_2m)+'°';$('wd'+i).textContent=near(T().wc,w.weather_code)+' · '+Math.round(w.relative_humidity_2m)+'% · '+T().feels+' '+Math.round(w.wind_speed_10m)+' km/h'}}
+function loadWx(){[[21.49,39.19],[47.99,7.85]].forEach(function(p,i){var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');x.onload=function(){try{wx[i]=JSON.parse(x.responseText).current;renderWx()}catch(e){}};x.send()})}
+var lb=document.querySelectorAll('.lang button');for(var i=0;i<lb.length;i++)lb[i].onclick=function(){setLang(this.getAttribute('data-l'))};
+var ro=new ResizeObserver(draw);ro.observe($('ch'));
+setLang(lang);load();loadWx();setInterval(load,15000);setInterval(loadWx,600000);setInterval(render,5000);
+})();
+</script></body></html>
