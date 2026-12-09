@@ -94,6 +94,23 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
 .gnite{transition:opacity 1s}
 .wx3{grid-template-columns:repeat(3,minmax(0,1fr))}.wx3 .city{padding:10px}.wx3 .cdeg{font-size:22px}.wx3 .ci{font-size:22px}
 .made{margin-top:6px;font-weight:600;letter-spacing:.02em;color:#9fd8b0}
+.useg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.useg button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:12px;padding:10px 4px;font-size:14px;font-weight:700;cursor:pointer}
+.useg button.act{background:var(--acc);color:#05210f;border-color:var(--acc)}
+.achips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.achips button{border:1px solid var(--line);background:#0f1a14;color:var(--txt);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.achips button.act{border-color:var(--txt)}.achips b{margin-inline-start:4px;opacity:.8}
+.al{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.al li{border-radius:12px;padding:9px 12px;font-size:14px;background:#0f1a14}
+.al li.c{background:#4a1414;color:#ffb4b4;border:1px solid #ef4444;font-weight:700}.al li.w{background:#3a2a10;color:#ffd79a}.al li.i{background:#10263a;color:#a9d4ff}.al li.g{background:#123522;color:#9fe0b0}.al li.ok{color:#9fe0b0}
+.ackb{background:#4a1414;border:1px solid #ef4444;border-radius:14px;padding:10px 12px;margin-top:8px;color:#ffb4b4;font-weight:700;animation:ublink 1s infinite}@keyframes ublink{50%{border-color:#facc15}}
+.ackd{background:#123522;color:#9fe0b0;border-radius:14px;padding:9px 12px;margin-top:8px;font-weight:700}
+.u-all .uj,.u-all .ut,.u-j .uo,.u-j .ut,.u-f .uj,.u-f .uo,.u-t .uj,.u-t .uo{display:none!important}
+.hbx{display:flex;gap:14px;align-items:center;margin-top:8px}.hbx .hring{width:96px;height:96px;flex:none;position:static}.hv b{font-size:20px}.hv .sub{font-size:12px;color:var(--mut)}
+.crl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.cri{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#0f1a14;border-radius:12px;padding:8px 10px}
+.cri .ce{font-size:22px}.cn2{font-size:14px;font-weight:700}.cs{font-size:11px;color:var(--mut);font-weight:500}.cs .fl{height:.9em}
+.cb{height:6px;border-radius:3px;background:#1b2a21;margin-top:5px;overflow:hidden}.cb i{display:block;height:100%}.cp{font-size:16px;font-weight:800;direction:ltr}
+.ovr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;background:#0f1a14;border-radius:14px;padding:10px 12px;margin-top:8px;cursor:pointer}.on1{font-weight:800}.on1 .fl{height:.9em}.on2{font-size:12px;color:var(--mut)}.on3{font-size:22px;font-weight:800;direction:ltr;text-align:end}
+.tw2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tw2 .st b{display:block;font-size:26px;text-align:start}.tw2 .st span{font-size:12px;color:var(--mut)}
+.sf{margin-top:10px;font-weight:700}.sl{margin-top:6px;color:#facc15;font-weight:700;font-size:13px}.sl.pn{color:#c5a8ff}.sn{margin-top:6px;font-size:11px;color:var(--mut)}.vo{font-size:11px;color:var(--mut);text-align:center;margin-top:-4px}
 </style></head><body>
 <div class="wrap" id="app">
   <div class="brand"><svg class="logo" viewBox="0 0 40 40"><path d="M13 36V18" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><path d="M13 18c-6-1-9 2-10 5 3-3 6-3 10-5zm0 0c6-1 9 2 10 5-3-3-6-3-10-5zm0 0c-3-5-7-6-10-5 4 0 7 2 10 5zm0 0c3-5 7-6 10-5-4 0-7 2-10 5z" fill="#5fd17a"/><path d="M29 36V10l-7 9h4l-5 7h5l-5 7h16l-5-7h5l-5-7h4z" fill="#2f8f57"/></svg><span><b>NAKHLA &amp; TANNE</b> AgriTech</span></div>
@@ -145,12 +162,23 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
 <g transform="translate(16,538.1)"><rect x="0" y="-18" width="236" height="26" rx="13" fill="#08130f" fill-opacity=".85" stroke="#2c4a35"/><text class="mtag" x="12" y="0" style="fill:#facc15" id="gKm"></text></g>
 <g transform="translate(704,538.1)"><rect x="-150" y="-18" width="150" height="26" rx="13" fill="#08130f" fill-opacity=".85" stroke="#2c4a35"/><text class="mtag" x="-12" y="0" text-anchor="end" id="gUtc"></text></g>
 </svg></div>
-  <div class="loc">
+<div class="useg" id="useg"><button data-u="all" onclick="setU('all')" data-t="u_all">Overall</button><button data-u="j" onclick="setU('j')" data-t="jed">Jeddah</button><button data-u="f" onclick="setU('f')" data-t="fr">Freiburg</button><button data-u="t" onclick="setU('t')" data-t="tro">Tromsø</button></div>
+  <div class="vo" data-t="vo">View only · control on site</div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card wide"><div class="lbl" data-t="alerts">Alerts</div><div id="ackb"></div><div class="achips" id="achips"></div><ul class="al" id="al"></ul></div>
+    <div class="card wide uo" id="ovw"></div>
+    <div class="card wide ut" id="twd"></div>
+    <div class="card wide"><div class="lbl" id="crlbl"></div>
+      <div class="hbx"><svg class="hring" width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" stroke="#0f1a14" stroke-width="11" fill="none"/><circle id="hr2" cx="50" cy="50" r="42" stroke="#5fd17a" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .8s"/><text id="hp2" x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="#eaf5ee">--</text></svg>
+      <div class="hv"><div class="lbl" data-t="health">Crop health</div><b id="hl2">--</b><div class="sub" id="hi2"></div></div></div>
+      <div class="crl" id="crl"></div></div>
+  </div>
+  <div class="loc uj">
     <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
     <div><div class="lc1" data-t="city">Jeddah</div><div class="lc2" data-t="where">Greenhouse node · Saudi Arabia</div></div>
     <div class="lc3"><span class="live" data-t="live">LIVE · CLOUD</span><br>21.49°N 39.19°E</div>
   </div>
-  <div class="grid">
+  <div class="grid uj" style="margin-top:12px">
     <div class="card"><div class="lbl" data-t="temp">Temperature</div><div class="big"><span id="t">--</span><small>°C</small></div><span class="pill" id="ts">--</span></div>
     <div class="card"><div class="lbl" data-t="hum">Humidity</div><div class="big"><span id="h">--</span><small>%</small></div><span class="pill" id="hs">--</span></div>
     <div class="card wide"><div class="lbl" data-t="scale">Temperature scale</div><div class="bar"><div class="mk" id="mk"></div></div><div class="scale"><span>10°</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35°</span></div></div>
@@ -174,6 +202,8 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
         <div class="st"><b id="n">--</b><span data-t="n">Readings</span></div>
       </div>
     </div>
+  </div>
+  <div class="grid" style="margin-top:12px">
     <div class="card wide"><div class="lbl" data-t="wx">Weather outside</div>
       <div class="wx wx3">
         <div class="city"><div class="cn"><span data-t="jed">Jeddah</span> <img class="fl s" alt="SA" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/sa.svg"></div><div class="cw"><span class="ci" id="wi0">·</span><span class="cdeg" id="wt0">--</span></div><div class="cd" id="wd0"></div></div>
@@ -185,7 +215,7 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
   <div class="foot"><span data-t="foot">Live data from the ESP32 via ThingSpeak · updates every 20 s</span><br><span id="upd"></span><div class="made"><img class="fl" alt="SA" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/sa.svg" style="height:.9em;vertical-align:-1px"> <span data-t="made"></span> <img class="fl" alt="DE" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/de.svg" style="height:.9em;vertical-align:-1px"></div></div>
 </div>
 <script>(function(){
-var CH=3614390, URL='https://api.thingspeak.com/channels/'+CH+'/feeds.json?minutes=30&results=120';
+var CH=3614390, URL='https://api.thingspeak.com/channels/'+CH+'/feeds.json?minutes=30&results=120&status=true';
 var TX={
 en:{city:'Jeddah',where:'Greenhouse node · Saudi Arabia',live:'LIVE · CLOUD',temp:'Temperature',hum:'Humidity',scale:'Temperature scale',fan:'Fan',leds:'LEDs on the board',lt:'Temp',lf:'Fan',lh:'Humidity',hist:'Last 30 minutes',tmm:'Temp min / max',hmm:'Humidity min / max',fon:'Fan running',n:'Readings',wx:'Weather outside',jed:'Jeddah',fr:'Freiburg',tro:'Tromsø',hr:'h daylight',pol:'POLAR NIGHT',foot:'Live data from the ESP32 via ThingSpeak · updates every 20 s',made:'Made by Saudi hands · inspired by German engineering',on:'RUNNING',off:'OFF',auto:'Auto: temperature',idle:'Waiting for heat',online:'Online',offline:'Board offline',wait:'Waiting for data',ago:'Last reading',s:'s ago',m:'min ago',L:['COLD','COLD/NORMAL','NORMAL','NORMAL/WARM','WARM','WARM/HOT','HOT'],H:['DRY','OK','HUMID'],wc:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Storm'},feels:'Wind'},
 ar:{city:'جدة',where:'وحدة البيت المحمي · السعودية',live:'مباشر · سحابي',temp:'الحرارة',hum:'الرطوبة',scale:'مقياس الحرارة',fan:'المروحة',leds:'لمبات البورد',lt:'الحرارة',lf:'المروحة',lh:'الرطوبة',hist:'آخر 30 دقيقة',tmm:'أقل / أعلى حرارة',hmm:'أقل / أعلى رطوبة',fon:'تشغيل المروحة',n:'القراءات',wx:'الطقس بالخارج',jed:'جدة',fr:'فرايبورغ',tro:'ترومسو',hr:'س ضوء',pol:'ليل قطبي',foot:'بيانات مباشرة من ESP32 عبر ThingSpeak · تتحدث كل 20 ثانية',made:'صُنع بأيادٍ سعودية · بروح الهندسة الألمانية',on:'شغالة',off:'طافية',auto:'تلقائي: حسب الحرارة',idle:'بانتظار ارتفاع الحرارة',online:'متصل',offline:'البورد غير متصل',wait:'بانتظار البيانات',ago:'آخر قراءة',s:'ث',m:'د',L:['بارد','بارد/معتدل','معتدل','معتدل/دافئ','دافئ','دافئ/حار','حار'],H:['جاف','مناسب','رطب'],wc:{0:'صافي',1:'صافي غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',51:'رذاذ',61:'مطر',63:'مطر',65:'مطر غزير',71:'ثلج',80:'زخات',95:'عاصفة'},feels:'الرياح'},
@@ -202,13 +232,14 @@ function setLang(l){lang=l;try{localStorage.setItem('sfl',l)}catch(e){}
   document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
   var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].classList.toggle('act',b[i].getAttribute('data-l')==l);
   var e=document.querySelectorAll('[data-t]');for(var j=0;j<e.length;j++){var k=e[j].getAttribute('data-t');if(T()[k])e[j].textContent=T()[k]}
-  render();renderWx()}
+  render();renderWx();units()}
 function render(){
   var tx=T(),last=null;
   for(var i=feeds.length-1;i>=0;i--){if(num(feeds[i].field1)!=null){last=feeds[i];break}}
   if(!last){$('conn').textContent=tx.wait;$('dot').className='dot';return}
   var t=num(last.field1),h=num(last.field2),sp=num(last.field3)||0,on=num(last.field5)==1,L=lvl(t),age=(Date.now()-new Date(last.created_at))/1000;
   var online=age<90;$('dot').className='dot'+(online?' ok':'');$('conn').textContent=online?tx.online:tx.offline;
+  GD={t:t,h:h,sp:sp,on:on,cr:null,urg:0};if(last.status){var q=String(last.status).split('|');if(q.length>=4){GD.cr=[q[0],q[1],q[2]];GD.urg=parseInt(q[3],10)||0}}units();
   $('t').textContent=t.toFixed(1);$('h').textContent=Math.round(h);
   $('ts').textContent=tx.L[L];$('ts').style.background=LC[L];$('ts').style.color=L>=2&&L<=4?'#10200f':'#fff';
   var H=hl(h);$('hs').textContent=tx.H[H];$('hs').style.background=['#fb923c','#3fb466','#3b82f6'][H];
@@ -240,10 +271,73 @@ function load(){var x=new XMLHttpRequest();x.open('GET',URL+'&_='+Date.now());x.
 var ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',71:'❄️',80:'🌦️',95:'⛈️'};
 function near(o,c){var k=Object.keys(o).map(Number).filter(function(n){return n<=c}).pop();return o[k==null?0:k]}
 function renderWx(){for(var i=0;i<3;i++){var w=wx[i];if(!w)continue;$('wi'+i).textContent=near(ICON,w.weather_code);$('wt'+i).textContent=Math.round(w.temperature_2m)+'°';$('wd'+i).textContent=near(T().wc,w.weather_code)+' · '+Math.round(w.relative_humidity_2m)+'% · '+T().feels+' '+Math.round(w.wind_speed_10m)+' km/h';var la=[21.49,47.99,69.65][i],s=gSun(new Date()),x=-Math.tan(la*Math.PI/180)*Math.tan(s[1]*Math.PI/180),h=x>=1?0:x<=-1?24:2*Math.acos(x)*180/Math.PI/15;$('wd'+i).textContent+=' · ☀ '+(h<0.1?'0':h.toFixed(1))+' '+T().hr+(h<0.1?' · '+T().pol:'')}}
-function loadWx(){[[21.49,39.19],[47.99,7.85],[69.65,18.96]].forEach(function(p,i){var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');x.onload=function(){try{wx[i]=JSON.parse(x.responseText).current;renderWx()}catch(e){}};x.send()})}
-var lb=document.querySelectorAll('.lang button');for(var i=0;i<lb.length;i++)lb[i].onclick=function(){setLang(this.getAttribute('data-l'))};
+function loadWx(){[[21.49,39.19],[47.99,7.85],[69.65,18.96]].forEach(function(p,i){var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m');x.onload=function(){try{wx[i]=JSON.parse(x.responseText).current;renderWx();units()}catch(e){}};x.send()})}
+var NEW={
+en:{unit:'Unit',u_all:'Overall',f_all:'All',f_c:'Urgent',f_w:'Warning',f_i:'Info',f_g:'Positive',alerts:'Alerts',noal:'No alerts in this filter',allok:'All good',
+ a_hot:'Jeddah hot: {t}°C – fan {s}%',a_warm:'Jeddah warm: {t}°C – cooling {s}%',a_ideal:'{c}: climate in the ideal range',a_wet:'Jeddah humid: {h}%',
+ a_cold:'{c} cold: {t}°C – heating advised',a_fwet:'{c} humid: {h}% – ventilation {s}%',a_fhot:'{c} warm: {t}°C – cooling {s}%',a_pol:'{c}: polar night, 0 h daylight – grow lights on',
+ a_crc:'{e} {n} in {c} deteriorating ({p}%) – human intervention needed NOW',a_crw:'{e} {n} in {c} under stress ({p}%)',a_crg:'{e} {n} in {c} thriving ({p}%)',
+ urg:'URGENT on JED-01 – board LEDs flashing until someone on site taps “I intervened”',urg2:'Urgent on JED-01 was handled on site',
+ ovw:'Overview · all units',crof:'Crops',cr_all:'Crops · all units',avg:'average of {n} crops',noc:'No crops in this unit',health:'Crop health',ex:'Excellent',good:'Good',fair:'Fair',poor:'Poor',
+ live:'live',twin:'digital twin',fanon:'Fan {s}%',fanoff:'Fan off',heat:'heater needed',simn:'Simulated from live weather + the same control logic',tin:'Temperature',hin:'Humidity',
+ crops:['','Tomato','Strawberry','Lettuce','Basil','Cucumber','Date palm'],vo:'View only · control on site'},
+ar:{unit:'الوحدة',u_all:'الكل',f_all:'الكل',f_c:'عاجل',f_w:'تحذير',f_i:'معلومة',f_g:'إيجابي',alerts:'التنبيهات',noal:'لا توجد تنبيهات في هذا التصنيف',allok:'كل شي تمام',
+ a_hot:'جدة حارة: {t}° – المروحة {s}%',a_warm:'جدة دافئة: {t}° – تبريد {s}%',a_ideal:'{c}: المناخ ضمن النطاق المثالي',a_wet:'جدة رطبة: {h}%',
+ a_cold:'{c}: بارد {t}° – يُنصح بالتدفئة',a_fwet:'{c}: رطوبة {h}% – تهوية {s}%',a_fhot:'{c}: دافئ {t}° – تبريد {s}%',a_pol:'{c}: ليل قطبي، 0 ساعة ضوء – تشغيل لمبات النمو',
+ a_crc:'{e} {n} في {c} تتدهور ({p}%) – تحتاج تدخل بشري فوراً',a_crw:'{e} {n} في {c} تحت إجهاد ({p}%)',a_crg:'{e} {n} في {c} بحالة ممتازة ({p}%)',
+ urg:'عاجل في JED-01 – لمبات البورد تومض حتى يضغط أحد في الموقع «تم التدخل»',urg2:'تم التعامل مع العاجل في JED-01 من الموقع',
+ ovw:'نظرة عامة · كل الوحدات',crof:'المحاصيل',cr_all:'المحاصيل · كل الوحدات',avg:'متوسط {n} محاصيل',noc:'لا توجد محاصيل في هذه الوحدة',health:'صحة النبات',ex:'ممتازة',good:'جيدة',fair:'مقبولة',poor:'ضعيفة',
+ live:'مباشر',twin:'توأم رقمي',fanon:'المروحة {s}%',fanoff:'المروحة طافية',heat:'يحتاج تدفئة',simn:'محاكاة من الطقس الحي + نفس منطق التحكم',tin:'الحرارة',hin:'الرطوبة',
+ crops:['','طماطم','فراولة','خس','ريحان','خيار','نخيل'],vo:'مشاهدة فقط · التحكم من الموقع'},
+de:{unit:'Einheit',u_all:'Gesamt',f_all:'Alle',f_c:'Dringend',f_w:'Warnung',f_i:'Info',f_g:'Positiv',alerts:'Meldungen',noal:'Keine Meldungen in diesem Filter',allok:'Alles in Ordnung',
+ a_hot:'Jeddah heiß: {t}°C – Lüfter {s}%',a_warm:'Jeddah warm: {t}°C – Kühlung {s}%',a_ideal:'{c}: Klima im Idealbereich',a_wet:'Jeddah feucht: {h}%',
+ a_cold:'{c} kalt: {t}°C – Heizen empfohlen',a_fwet:'{c} feucht: {h}% – Lüftung {s}%',a_fhot:'{c} warm: {t}°C – Kühlung {s}%',a_pol:'{c}: Polarnacht, 0 h Tageslicht – Pflanzenlampen an',
+ a_crc:'{e} {n} in {c} verschlechtert sich ({p}%) – Eingriff JETZT nötig',a_crw:'{e} {n} in {c} unter Stress ({p}%)',a_crg:'{e} {n} in {c} gedeiht ({p}%)',
+ urg:'DRINGEND in JED-01 – Board-LEDs blinken, bis jemand vor Ort „Eingegriffen“ tippt',urg2:'Dringender Fall in JED-01 wurde vor Ort erledigt',
+ ovw:'Überblick · alle Einheiten',crof:'Kulturen',cr_all:'Kulturen · alle Einheiten',avg:'Mittel aus {n} Kulturen',noc:'Keine Kulturen in dieser Einheit',health:'Pflanzengesundheit',ex:'Sehr gut',good:'Gut',fair:'Mittel',poor:'Schlecht',
+ live:'live',twin:'digitaler Zwilling',fanon:'Lüfter {s}%',fanoff:'Lüfter aus',heat:'Heizung nötig',simn:'Simuliert aus Live-Wetter + gleicher Regellogik',tin:'Temperatur',hin:'Luftfeuchte',
+ crops:['','Tomate','Erdbeere','Salat','Basilikum','Gurke','Dattelpalme'],vo:'Nur Ansicht · Steuerung vor Ort'}};
+for(var _l in NEW)for(var _k in NEW[_l])TX[_l][_k]=NEW[_l][_k];
+var CROP=[{},{e:'\u{1F345}',t:[21,27],h:[60,80]},{e:'\u{1F353}',t:[15,26],h:[60,75]},{e:'\u{1F96C}',t:[15,22],h:[50,70]},{e:'\u{1F33F}',t:[20,28],h:[40,60]},{e:'\u{1F952}',t:[20,30],h:[60,85]},{e:'\u{1F334}',t:[24,40],h:[10,45]}];
+var U='all',AF='all',GD=null;try{U=localStorage.getItem('sfU')||'all'}catch(e){}
+var SN={j:'jed',f:'fr',t:'tro'},SI={j:0,f:1,t:2},SL={j:21.49,f:47.99,t:69.65},SC={j:'sa',f:'de',t:'no'};
+function FL(k){return '<img class="fl s" alt="'+SC[k].toUpperCase()+'" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+SC[k]+'.svg">'}
+function fmt(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+function score(v,r,k){if(v<r[0])return Math.max(0,100-(r[0]-v)*k);if(v>r[1])return Math.max(0,100-(v-r[1])*k);return 100}
+function dayLen(lat){var s=gSun(new Date()),r=Math.PI/180,x=-Math.tan(lat*r)*Math.tan(s[1]*r);if(x>=1)return 0;if(x<=-1)return 24;return 2*Math.acos(x)/r/15}
+function hcol(v){return v>=85?'#22c55e':v>=65?'#a3e635':v>=45?'#facc15':'#ef4444'}
+function siteTH(k){if(k=='j')return GD?{t:GD.t,h:GD.h,sp:GD.on?GD.sp:0}:null;var w=wx[SI[k]];if(!w)return null;var t=w.temperature_2m,h=w.relative_humidity_2m,hot=t>=25,wet=h>=70,
+ sT=hot?Math.min(100,Math.max(40,Math.round(40+(t-25)*12))):0,sH=wet?Math.min(100,Math.max(50,Math.round(50+(h-70)*5))):0;return {t:t,h:h,sp:Math.max(sT,sH),hot:hot,wet:wet,cold:t<16}}
+function cropsOf(k){var s=(GD&&GD.cr)?GD.cr[SI[k]]:['1,4','2,3','3'][SI[k]];return (s||'').split(',').map(function(x){return parseInt(x,10)}).filter(function(i){return i>0&&i<CROP.length})}
+function setU(u){U=u;try{localStorage.setItem('sfU',u)}catch(e){}document.body.classList.remove('u-all','u-j','u-f','u-t');document.body.classList.add('u-'+u);
+ var b=document.querySelectorAll('#useg button');for(var i=0;i<b.length;i++)b[i].classList.toggle('act',b[i].getAttribute('data-u')==u);units()}
+function setAF(f){AF=f;units()}
+function units(){var tx=T(),al=[];if(!$('useg'))return;
+ if(GD){var d=GD;if(d.t>=29)al.push([d.t>=32?'c':'w','j',fmt(tx.a_hot,{t:d.t.toFixed(1),s:d.sp})]);else if(d.t>=25&&d.on)al.push(['i','j',fmt(tx.a_warm,{t:d.t.toFixed(1),s:d.sp})]);else if(d.h<70&&d.t>=20&&d.t<27.5)al.push(['g','j',fmt(tx.a_ideal,{c:tx.jed})]);
+  if(d.h>=70)al.push(['w','j',fmt(tx.a_wet,{h:d.h.toFixed(0)})])}
+ ['f','t'].forEach(function(k){var w=siteTH(k);if(!w)return;var c=tx[SN[k]];if(w.cold)al.push(['w',k,fmt(tx.a_cold,{c:c,t:w.t.toFixed(1)})]);if(w.wet)al.push(['i',k,fmt(tx.a_fwet,{c:c,h:w.h.toFixed(0),s:w.sp})]);if(w.hot)al.push(['w',k,fmt(tx.a_fhot,{c:c,t:w.t.toFixed(1),s:w.sp})])});
+ ['j','f','t'].forEach(function(k){if(dayLen(SL[k])<0.1)al.push(['w',k,fmt(tx.a_pol,{c:tx[SN[k]]})])});
+ var rows=[],sum=0,n=0,scope=U=='all'?['j','f','t']:[U];
+ ['j','f','t'].forEach(function(k){var th=siteTH(k);if(!th)return;cropsOf(k).forEach(function(ci){var c=CROP[ci],v=Math.round(0.6*score(th.t,c.t,12)+0.4*score(th.h,c.h,2.5)),o={e:c.e,n:tx.crops[ci],c:tx[SN[k]],p:v};
+  if(v<35)al.push(['c',k,fmt(tx.a_crc,o)]);else if(v<60)al.push(['w',k,fmt(tx.a_crw,o)]);else if(v>=85)al.push(['g',k,fmt(tx.a_crg,o)]);
+  if(scope.indexOf(k)>=0){rows.push([c.e,tx.crops[ci],k,v,c]);sum+=v;n++}})});
+ var ub='';if(GD&&(U=='all'||U=='j')){if(GD.urg==1)ub='<div class="ackb">\u{1F6A8} '+tx.urg+'</div>';else if(GD.urg==2)ub='<div class="ackd">✅ '+tx.urg2+'</div>'}$('ackb').innerHTML=ub;
+ var vis=al.filter(function(a){return U=='all'||a[1]==U}),cnt={all:vis.length,c:0,w:0,i:0,g:0};vis.forEach(function(a){cnt[a[0]]++});
+ var ch='';[['all','f_all'],['c','f_c'],['w','f_w'],['i','f_i'],['g','f_g']].forEach(function(f){ch+='<button class="'+(AF==f[0]?'act':'')+'" onclick="setAF(\''+f[0]+'\')">'+tx[f[1]]+'<b>'+cnt[f[0]]+'</b></button>'});$('achips').innerHTML=ch;
+ var ord={c:0,w:1,i:2,g:3},ic={c:'\u{1F6A8} ',w:'⚠️ ',i:'ℹ️ ',g:'✅ '},h='';vis.filter(function(a){return AF=='all'||a[0]==AF}).sort(function(a,b){return ord[a[0]]-ord[b[0]]}).forEach(function(a){h+='<li class="'+a[0]+'">'+ic[a[0]]+a[2]+'</li>'});
+ $('al').innerHTML=h||'<li class="ok">'+(vis.length?tx.noal:'✅ '+tx.allok)+'</li>';
+ $('crlbl').innerHTML=U=='all'?tx.cr_all:tx.crof+' · '+tx[SN[U]]+' '+FL(U);
+ var avg=n?Math.round(sum/n):0,hc=hcol(avg);$('hr2').setAttribute('stroke-dasharray',(avg*2.64)+' 264');$('hr2').setAttribute('stroke',hc);$('hp2').textContent=n?avg+'%':'--';
+ $('hl2').textContent=!n?'--':avg>=85?tx.ex:avg>=65?tx.good:avg>=45?tx.fair:tx.poor;$('hl2').style.color=hc;$('hi2').textContent=n?fmt(tx.avg,{n:n}):tx.noc;
+ var cl='';rows.sort(function(a,b){return a[3]-b[3]}).forEach(function(r){cl+='<div class="cri"><span class="ce">'+r[0]+'</span><div><div class="cn2">'+r[1]+' <span class="cs">'+tx[SN[r[2]]]+' '+FL(r[2])+' · <bdi dir="ltr">'+r[4].t[0]+'–'+r[4].t[1]+'°C · '+r[4].h[0]+'–'+r[4].h[1]+'%</bdi></span></div><div class="cb"><i style="width:'+r[3]+'%;background:'+hcol(r[3])+'"></i></div></div><span class="cp" style="color:'+hcol(r[3])+'">'+r[3]+'%</span></div>'});$('crl').innerHTML=cl;
+ var o='';['j','f','t'].forEach(function(k){var th=siteTH(k),hl=dayLen(SL[k]),na=al.filter(function(a){return a[1]==k&&(a[0]=='c'||a[0]=='w')}).length,cr=cropsOf(k).length;
+  o+='<div class="ovr" onclick="setU(\''+k+'\')"><div><div class="on1">'+tx[SN[k]]+' '+FL(k)+' <span class="cs">'+(k=='j'?tx.live:tx.twin)+'</span></div><div class="on2">'+(th?(th.sp?fmt(tx.fanon,{s:th.sp}):tx.fanoff):'--')+' · ☀ '+(hl<0.1?'0':hl.toFixed(1))+' h · '+cr+' '+tx.crof+(na?' · ⚠️ '+na:'')+'</div></div><div class="on3">'+(th?th.t.toFixed(1)+'° <span class="cs">'+th.h.toFixed(0)+'%</span>':'--')+'</div></div>'});
+ $('ovw').innerHTML='<div class="lbl">'+tx.ovw+'</div>'+o;
+ if(U=='f'||U=='t'){var th=siteTH(U),hl=dayLen(SL[U]);$('twd').innerHTML=th?'<div class="lbl">'+tx[SN[U]]+' '+FL(U)+' · '+tx.twin+'</div><div class="tw2"><div class="st"><span>'+tx.tin+'</span><b dir="ltr">'+th.t.toFixed(1)+'°C</b></div><div class="st"><span>'+tx.hin+'</span><b dir="ltr">'+th.h.toFixed(0)+'%</b></div></div><div class="sf">'+(th.sp?fmt(tx.fanon,{s:th.sp}):tx.fanoff)+(th.cold?' · '+tx.heat:'')+'</div><div class="sl'+(hl<0.1?' pn':'')+'">☀️ '+(hl<0.1?'0':hl.toFixed(1))+' '+tx.hr+(hl<0.1?' · '+tx.pol:'')+'</div><div class="sn">'+tx.simn+'</div>':''}
+}
+window.setU=setU;window.setAF=setAF;var lb=document.querySelectorAll('.lang button');for(var i=0;i<lb.length;i++)lb[i].onclick=function(){setLang(this.getAttribute('data-l'))};
 var ro=new ResizeObserver(draw);ro.observe($('ch'));
-setLang(lang);load();loadWx();setInterval(load,15000);setInterval(loadWx,600000);setInterval(render,5000);
+setLang(lang);setU(U);load();loadWx();setInterval(load,15000);setInterval(loadWx,600000);setInterval(render,5000);
 
 var GP={S:541.596,C0:352.2,C1:261.9,DL:-24*Math.PI/180,DP:-46*Math.PI/180};
 function gFwd(lon,lat){var r=Math.PI/180,l=lon*r+GP.DL,p=lat*r,x=Math.cos(p)*Math.cos(l),y=Math.sin(l)*Math.cos(p),z=Math.sin(p),cd=Math.cos(GP.DP),sd=Math.sin(GP.DP),k=z*cd+x*sd,L=Math.atan2(y,x*cd-z*sd),P=Math.asin(Math.max(-1,Math.min(1,k)));
