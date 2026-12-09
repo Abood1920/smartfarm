@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="en"><head><script>(function(){var TS='https://api.thingspeak.com/channels/3614390/feeds.json?results=2&status=true',LV=['COLD','COLD/NORMAL','NORMAL','NORMAL/WARM','WARM','WARM/HOT','HOT'],C=null,CT=0,_f=window.fetch.bind(window);
+var WXC=[null,null,null];function lwx(){[[21.49,39.19],[47.99,7.85],[69.65,18.96]].forEach(function(p,i){_f('https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m').then(function(r){return r.json()}).then(function(j){var q=j.current;WXC[i]=[q.temperature_2m,q.relative_humidity_2m,q.weather_code,q.wind_speed_10m]}).catch(function(){})})}lwx();setInterval(lwx,600000);
 function lv(t){return t<16?0:t<20?1:t<23?2:t<25?3:t<27.5?4:t<29?5:6}
 window.fetch=function(u,o){u=String(u);
  if(u.indexOf('/data')==0){if(C&&Date.now()-CT<15000)return Promise.resolve({json:function(){return Promise.resolve(C)}});
   return _f(TS+'&_='+Date.now()).then(function(r){return r.json()}).then(function(j){var f=(j.feeds||[]).filter(function(x){return x.field1!=null}).pop();if(!f)throw new Error('no data');
    var t=+f.field1,h=+f.field2,sp=+f.field3||0,on=+f.field5==1,q=String(f.status||'').split('|');
-   C={t:t,h:h,ts:LV[lv(t)],fan:on?1:0,sp:sp,mode:null,ms:null,demo:0,hot:t>=25,wet:h>=70,on:25,rh:70,up:0,wh:0,cr:q.length>=4?[q[0],q[1],q[2]]:['6,7,1','8,9,2','10,2,4'],tf:q.length>=6?[q[4].split(',').map(Number),q[5].split(',').map(Number)]:null};CT=Date.now();
+   C={t:t,h:h,ts:LV[lv(t)],fan:on?1:0,sp:sp,mode:null,ms:null,demo:0,hot:t>=25,wet:h>=70,on:25,rh:70,up:0,wh:0,cr:q.length>=4?[q[0],q[1],q[2]]:['6,7,1','8,9,2','10,2,4'],tf:q.length>=6?[q[4].split(',').map(Number),q[5].split(',').map(Number)]:null};C.wx=WXC;CT=Date.now();
    return {json:function(){return Promise.resolve(C)}}})}
  if(u.indexOf('/cmd')==0||u.indexOf('/admin')==0)return Promise.resolve({ok:false});
  return _f(u,o)};
@@ -48,6 +49,7 @@ a.lk{text-decoration:none;display:inline-block}
 .fseg button.act{background:#5fd17a;color:#05210f;border-color:#5fd17a}
 .fsl{display:flex;align-items:center;gap:.8vw;font-size:max(12px,.95vw);color:#8fa898}.fsl input{flex:1;accent-color:#5fd17a}.fsl b{color:#eaf5ee;min-width:3em;text-align:end}
 body.gh .fc,body.gh #lk{display:none!important}
+.al span.hz{background:#3a1d0a;color:#ffc58a;border:1px solid #f08a3c;font-weight:700}.al span.hz.c{background:#4a1414;color:#ffb4b4;border-color:#ef4444;animation:ublink 1s infinite}@keyframes ublink{50%{border-color:#facc15}}
 .ft{display:flex;justify-content:space-between;font-size:.95vw;color:#6f8a7a}
 </style></head><body>
 <div class="bar"><div class="br"><svg class="logo" viewBox="0 0 64 64" aria-label="Nakhla and Tanne logo: a palm tree and a fir tree"><path d="M20 58c1-12 1-22-1-32" stroke="#C99A5B" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#5FD17A"><path d="M19 26c-6-6-14-6-17-3 6-1 11 1 17 5z"/><path d="M19 26c-2-8-9-12-14-11 5 2 9 6 13 12z"/><path d="M19 26c3-8 10-11 15-10-5 2-9 6-14 11z"/><path d="M19 26c6-5 14-4 17-1-6-1-11 0-16 3z"/></g><g fill="#2FA35A"><path d="M47 6l-9 14h5l-8 12h6l-9 13h30l-9-13h6l-8-12h5z"/><rect x="44.5" y="45" width="5" height="13" fill="#7A5230"/></g></svg><div><div class="bn">NAKHLA &amp; TANNE AGRITECH</div><div class="bt">SMART FARM &middot; CONTROL ROOM</div></div></div>
@@ -105,7 +107,13 @@ function fui(){if(!L||L.mode==null)return;document.querySelectorAll('#fc .fseg b
  [1,2].forEach(function(i){var t=(L.tf&&L.tf[i-1])||[0,60];document.querySelectorAll('#ts'+i+' button').forEach(function(b){b.classList.toggle('act',+b.getAttribute('data-m')==t[0])});var q=$('tr'+i);if(document.activeElement!==q){q.value=t[0]==1?t[1]:(TSP[i]||35);$('tv'+i).textContent=q.value+'%'}})}
 var TL=0,TSP={};function tmode(i,m){fetch('/cmd?tw='+i+'&tm='+m).then(function(){get()}).catch(function(){});if(L){L.tf=L.tf||[[0,60],[0,60]];L.tf[i-1][0]=m;draw()}}
 function tms(i,v,fin){var n=Date.now();if(!fin&&n-TL<350)return;TL=n;fetch('/cmd?tw='+i+'&tm=1&tms='+v).catch(function(){});if(L){L.tf=L.tf||[[0,60],[0,60]];L.tf[i-1]=[1,+v];draw()}}
-function draw(){var al=[];lights(al);crops();fui();
+var HZT={"f_h": "Risks", "h_storm": "⛈️ {c}: thunderstorm – secure vents, protect power & board", "h_wind": "🌪️ {c}: storm winds {w} km/h – close vents, check roof panels", "h_windw": "💨 {c}: strong wind {w} km/h – greenhouse damage risk", "h_dust": "🏜️ {c}: dust-storm risk (wind {w} km/h) – close vents, protect the fan", "h_frost": "🥶 {c}: frost {t}°C outside – heating must not fail", "h_snow": "❄️ {c}: snowfall – check roof snow load", "h_rain": "🌊 {c}: heavy rain – flood & leak risk", "h_heat": "🔥 {c}: heatwave {t}°C outside – max cooling, shade nets", "h_fog": "🌫️ {c}: fog – very low light for plants", "h_mould": "🍄 {c}: mould & fungus risk – humidity {h}%", "h_gheat": "🔥 {c} greenhouse {t}°C – heat-stress danger for crops"};function fmt(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+function hazards(k,nm,w,al,T2){if(!w)return;var t=w.temperature_2m,c=w.weather_code,wi=w.wind_speed_10m,o={c:nm,t:t!=null?t.toFixed(1):'',w:wi!=null?Math.round(wi):''};
+ if(c>=95)al.push(['c',k,fmt(T2('h_storm'),o),'h']);
+ if(wi>=60)al.push(['c',k,fmt(T2('h_wind'),o),'h']);else if(k=='j'&&wi>=35)al.push(['w',k,fmt(T2('h_dust'),o),'h']);else if(wi>=40)al.push(['w',k,fmt(T2('h_windw'),o),'h']);
+ if(t<=0)al.push(['c',k,fmt(T2('h_frost'),o),'h']);if(t>=40)al.push(['c',k,fmt(T2('h_heat'),o),'h']);
+ if((c>=71&&c<=77)||c==85||c==86)al.push(['w',k,fmt(T2('h_snow'),o),'h']);if(c==65||c==67||c==82)al.push(['w',k,fmt(T2('h_rain'),o),'h']);if(c==45||c==48)al.push(['i',k,fmt(T2('h_fog'),o),'h'])}
+function draw(){var al=[];lights(al);crops();fui();var hz=[];if(L&&L.wx){[['j','Jeddah',0],['f','Freiburg',1],['t','Troms\u00F8',2]].forEach(function(q){var a=L.wx[q[2]];if(a)hazards(q[0],q[1],{temperature_2m:a[0],relative_humidity_2m:a[1],weather_code:a[2],wind_speed_10m:a[3]},hz,function(k){return HZT[k]})});if(L.h>=85)hz.push(['w','j',fmt(HZT.h_mould,{c:'Jeddah',h:L.h.toFixed(0)}),'h']);if(L.t>=35)hz.push(['c','j',fmt(HZT.h_gheat,{c:'Jeddah',t:L.t.toFixed(1)}),'h'])}hz.forEach(function(a){al.push([a[0]=='c'?'hz c':'hz',a[2]])});
  if(L){$('jt').textContent=L.t.toFixed(1);$('jh').textContent=L.h.toFixed(0);pill($('js'),L.ts);fan('jf','jfi','jb',L.fan==1,L.sp,L.demo?' (demo)':'');
   if(L.t>=29)al.push(['w','\u26A0\uFE0F Jeddah HOT '+L.t.toFixed(1)+'\u00B0C \u2013 fan '+L.sp+'%']);else if(L.hot&&L.fan)al.push(['w','\u26A0\uFE0F Jeddah warm '+L.t.toFixed(1)+'\u00B0C \u2013 cooling '+L.sp+'%']);
   if(L.wet)al.push(['w','\u26A0\uFE0F Jeddah humidity '+L.h.toFixed(0)+'% \u2013 ventilating']);
