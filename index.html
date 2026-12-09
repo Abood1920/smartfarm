@@ -13,7 +13,7 @@ body{margin:0;color:var(--txt);font-family:-apple-system,system-ui,"SF Arabic","
 .logo{width:30px;height:30px;flex:none}
 .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:10px}
 h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:13px;margin-top:2px}
-.flags{font-size:26px;line-height:1;letter-spacing:4px;text-align:end}
+.flags{display:flex;gap:8px;justify-content:flex-end}.fl{width:36px;height:24px;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.5)}.fl.s{width:21px;height:14px;vertical-align:-2px;margin-inline-end:4px}
 .conn{font-size:12px;color:var(--mut);margin-top:8px;text-align:end;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:#e5534b;display:inline-block;margin-inline-end:6px;vertical-align:middle}
 .dot.ok{background:var(--acc);box-shadow:0 0 0 0 rgba(95,209,122,.6);animation:pulse 2s infinite}
@@ -60,7 +60,7 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
   <div class="brand"><svg class="logo" viewBox="0 0 40 40"><path d="M13 36V18" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"/><path d="M13 18c-6-1-9 2-10 5 3-3 6-3 10-5zm0 0c6-1 9 2 10 5-3-3-6-3-10-5zm0 0c-3-5-7-6-10-5 4 0 7 2 10 5zm0 0c3-5 7-6 10-5-4 0-7 2-10 5z" fill="#5fd17a"/><path d="M29 36V10l-7 9h4l-5 7h5l-5 7h16l-5-7h5l-5-7h4z" fill="#2f8f57"/></svg><span><b>NAKHLA &amp; TANNE</b> AgriTech</span></div>
   <div class="top">
     <div><h1>SMART FARM</h1><div class="sub">EEEE 207 · Team 5 · NODE JED-01</div></div>
-    <div><div class="flags">🇸🇦 🇩🇪</div><div class="conn"><span class="dot" id="dot"></span><span id="conn">…</span></div></div>
+    <div><div class="flags"><svg class="fl" viewBox="0 0 30 20"><rect width="30" height="20" rx="2" fill="#006c35"/><path d="M8 8.5h14M9 10.5h12" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".9"/><path d="M8 14h13l1.5-1" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg><svg class="fl" viewBox="0 0 30 20"><clipPath id="dc"><rect width="30" height="20" rx="2"/></clipPath><g clip-path="url(#dc)"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></g></svg></div><div class="conn"><span class="dot" id="dot"></span><span id="conn">…</span></div></div>
   </div>
   <div class="lang"><button data-l="de">Deutsch</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
   <div class="loc">
@@ -94,8 +94,8 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
     </div>
     <div class="card wide"><div class="lbl" data-t="wx">Weather outside</div>
       <div class="wx">
-        <div class="city"><div class="cn">🇸🇦 <span data-t="jed">Jeddah</span></div><div class="cw"><span class="ci" id="wi0">·</span><span class="cdeg" id="wt0">--</span></div><div class="cd" id="wd0"></div></div>
-        <div class="city"><div class="cn">🇩🇪 Freiburg</div><div class="cw"><span class="ci" id="wi1">·</span><span class="cdeg" id="wt1">--</span></div><div class="cd" id="wd1"></div></div>
+        <div class="city"><div class="cn"><svg class="fl s" viewBox="0 0 30 20"><rect width="30" height="20" rx="2" fill="#006c35"/><path d="M8 8.5h14M9 10.5h12" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".9"/><path d="M8 14h13l1.5-1" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg> <span data-t="jed">Jeddah</span></div><div class="cw"><span class="ci" id="wi0">·</span><span class="cdeg" id="wt0">--</span></div><div class="cd" id="wd0"></div></div>
+        <div class="city"><div class="cn"><svg class="fl s" viewBox="0 0 30 20"><clipPath id="dc2"><rect width="30" height="20" rx="2"/></clipPath><g clip-path="url(#dc2)"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></g></svg> Freiburg</div><div class="cw"><span class="ci" id="wi1">·</span><span class="cdeg" id="wt1">--</span></div><div class="cd" id="wd1"></div></div>
       </div>
     </div>
   </div>
