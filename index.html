@@ -76,7 +76,7 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
     <div><div class="flags"><img class="fl" alt="SA" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/sa.svg"><img class="fl" alt="DE" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/de.svg"></div><div class="conn"><span class="dot" id="dot"></span><span id="conn">…</span></div></div>
   </div>
   <div class="lang"><button data-l="de">Deutsch</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
-  <div class="map" id="map"><div class="ld" id="mapld">…</div><span class="cap" id="mapcap">JED-01 ⇄ FRB-01 · 4,400 km</span></div>
+  <div class="map" id="map"><div class="ld" id="mapld">…</div><span class="cap" id="mapcap" dir="ltr">JED-01 ⇄ FRB-01 · 4,056 km</span></div>
   <div class="loc">
     <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
     <div><div class="lc1" data-t="city">Jeddah</div><div class="lc2" data-t="where">Greenhouse node · Saudi Arabia</div></div>
@@ -187,20 +187,20 @@ function drawMap(){
  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(function(r){return r.json()}).then(function(w){
   var W=720,H=360,ns='http://www.w3.org/2000/svg';
   var land=topojson.feature(w,w.objects.countries).features;
-  var box={type:'Feature',geometry:{type:'MultiPoint',coordinates:[[-4,12],[60,58]]}};
+  var box={type:'Feature',geometry:{type:'MultiPoint',coordinates:[[-2,14],[56,56]]}};
   var pr=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],box);var path=d3.geoPath(pr);
   var s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);
   var g='';land.forEach(function(f){var c=f.id=='682'?' sa':f.id=='276'?' de':'';var d=path(f);if(d)g+='<path class="ctry'+c+'" d="'+d+'"/>'});
   var J=[39.19,21.49],F=[7.85,47.99],j=pr(J),fr=pr(F);
-  var mx=(j[0]+fr[0])/2-60,my=(j[1]+fr[1])/2-40;
-  var sac=pr([44.5,23.5]),dec=pr([10.4,51.2]);
+  var dx=fr[0]-j[0],dy=fr[1]-j[1],L=Math.sqrt(dx*dx+dy*dy),mx=(j[0]+fr[0])/2+dy/L*70,my=(j[1]+fr[1])/2-dx/L*70;
+  var sac=pr([46.5,25]),dec=pr([10.4,51.2]);
   g+='<path class="arc" d="M'+j[0]+','+j[1]+' Q'+mx+','+my+' '+fr[0]+','+fr[1]+'"/>';
   g+='<circle r="3.5" fill="#facc15"><animateMotion dur="3s" repeatCount="indefinite" path="M'+j[0]+','+j[1]+' Q'+mx+','+my+' '+fr[0]+','+fr[1]+'"/></circle>';
   g+='<text class="pl2" id="msa" x="'+sac[0]+'" y="'+(sac[1]+4)+'" text-anchor="middle" fill="#9fe0b0" style="fill:#9fe0b0"></text>';
   g+='<text class="pl2" id="mde" x="'+(dec[0]+30)+'" y="'+(dec[1]-14)+'" text-anchor="middle" style="fill:#a8dcff"></text>';
   g+='<circle class="ring" cx="'+j[0]+'" cy="'+j[1]+'" r="7" stroke="#ff5a4f"/><circle cx="'+j[0]+'" cy="'+j[1]+'" r="5" fill="#ff5a4f" stroke="#fff" stroke-width="1.5"/>';
   g+='<circle class="ring" cx="'+fr[0]+'" cy="'+fr[1]+'" r="7" stroke="#7cc6f2" style="animation-delay:1s"/><circle cx="'+fr[0]+'" cy="'+fr[1]+'" r="5" fill="#7cc6f2" stroke="#fff" stroke-width="1.5"/>';
-  g+='<text class="pl" id="mjt" x="'+(j[0]+10)+'" y="'+(j[1]+4)+'" fill="#fff"></text><text class="pl2" id="mjs" x="'+(j[0]+10)+'" y="'+(j[1]+19)+'" style="fill:#ff8a80"></text>';
+  g+='<text class="pl" id="mjt" x="'+(j[0]-11)+'" y="'+(j[1]+4)+'" text-anchor="end" fill="#fff"></text><text class="pl2" id="mjs" x="'+(j[0]-11)+'" y="'+(j[1]+19)+'" text-anchor="end" style="fill:#ff8a80"></text>';
   g+='<text class="pl" id="mft" x="'+(fr[0]-10)+'" y="'+(fr[1]+4)+'" text-anchor="end" fill="#fff"></text><text class="pl2" id="mfs" x="'+(fr[0]-10)+'" y="'+(fr[1]+19)+'" text-anchor="end" style="fill:#a8dcff"></text>';
   s.innerHTML=g;var m=$('map');var ld=$('mapld');if(ld)ld.remove();m.insertBefore(s,m.firstChild);
   MAP={jt:s.querySelector('#mjt'),js:s.querySelector('#mjs'),ft:s.querySelector('#mft'),fs:s.querySelector('#mfs'),sa:s.querySelector('#msa'),de:s.querySelector('#mde')};mapLabels();
