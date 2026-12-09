@@ -121,7 +121,7 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:
 <g transform="translate(205.2,91.2)"><rect x="-140" y="-30" width="140" height="50" rx="12" fill="#0b1712" fill-opacity=".88" stroke="#6cc4ff" stroke-opacity=".7"/>
 <text class="mcity" x="-128" y="-10" id="mFn">Freiburg</text><text class="mtemp" x="-12" y="-9" text-anchor="end" id="mFt">--°</text>
 <circle cx="-124" cy="7" r="3.5" fill="#3b9cff"/><text class="mtag" x="-116" y="11" id="mFs">TWIN · FRB-01</text></g>
-<g transform="translate(56,384)"><rect x="0" y="-16" width="168" height="24" rx="12" fill="#0b1712" fill-opacity=".85" stroke="#2c4a35"/><text class="mtag" x="12" y="0" style="fill:#facc15">⇄ 4,056 km · 2 sites</text></g>
+<g transform="translate(56,384)"><rect x="0" y="-16" width="168" height="24" rx="12" fill="#0b1712" fill-opacity=".85" stroke="#2c4a35"/><text class="mtag" x="12" y="0" style="fill:#facc15" id="mKm">⇄ 4,056 km · 2 sites</text></g>
 </svg></div>
   <div class="loc">
     <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -225,7 +225,7 @@ setLang(lang);load();loadWx();setInterval(load,15000);setInterval(loadWx,600000)
 function setMap(o){var e=function(i){return document.getElementById(i)};if(!e('mJn'))return;var L=o.lang||'en';
 var t={en:['Jeddah','Freiburg','SAUDI ARABIA','GERMANY','Red Sea','Mediterranean','LIVE · JED-01','TWIN · FRB-01'],ar:['جدة','فرايبورغ','السعودية','ألمانيا','البحر الأحمر','البحر المتوسط','مباشر · JED-01','توأم رقمي · FRB-01'],de:['Dschidda','Freiburg','SAUDI-ARABIEN','DEUTSCHLAND','Rotes Meer','Mittelmeer','LIVE · JED-01','ZWILLING · FRB-01']}[L]||[];
 ['mJn','mFn','mSAn','mDEn',null,'mMED','mJs','mFs'].forEach(function(id,i){if(id&&e(id))e(id).textContent=t[i]});
-e('mJt').textContent=o.jt==null?'--°':(+o.jt).toFixed(1)+'°';e('mFt').textContent=o.ft==null?'--°':Math.round(o.ft)+'°'}
+var ts=document.querySelectorAll('.wmap text');for(var k=0;k<ts.length;k++){ts[k].style.letterSpacing=L=='ar'?'0':'';ts[k].style.fontStyle=L=='ar'?'normal':''}if(e('mKm'))e('mKm').textContent=L=='ar'?'⇄ 4,056 كم · موقعين':L=='de'?'⇄ 4.056 km · 2 Standorte':'⇄ 4,056 km · 2 sites';e('mJt').textContent=o.jt==null?'--°':(+o.jt).toFixed(1)+'°';e('mFt').textContent=o.ft==null?'--°':Math.round(o.ft)+'°'}
 function mapLabels(){var lt=null;for(var i=feeds.length-1;i>=0;i--){if(num(feeds[i].field1)!=null){lt=num(feeds[i].field1);break}}setMap({lang:lang,jt:lt,ft:wx[1]?wx[1].temperature_2m:null})}
 var _r=render;render=function(){_r();mapLabels()};var _w=renderWx;renderWx=function(){_w();mapLabels()};var _sl=setLang;setLang=function(l){_sl(l);mapLabels()};mapLabels();
 })();
