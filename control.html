@@ -10,9 +10,10 @@ window.fetch=function(u,o){u=String(u);
  if(u.indexOf('/cmd')==0||u.indexOf('/admin')==0)return Promise.resolve({ok:false});
  return _f(u,o)};
 document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('gh');var v=document.getElementById('vo');if(v)v.textContent='View only · control on site'});})();</script>
-<style>body.gh #up{display:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url(https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2) format("woff2");font-display:swap}
+body.gh #up{display:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control Room - Nakhla &amp; Tanne</title><style>
-*{box-sizing:border-box}html{height:auto}body{margin:0;height:auto;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;background:#081009;color:#eaf5ee;font-family:-apple-system,system-ui,Segoe UI,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:2.2vw 2.6vw;gap:1.6vw}
+*{box-sizing:border-box}html{height:auto}body{margin:0;height:auto;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;background:#081009;color:#eaf5ee;font-family:-apple-system,system-ui,Segoe UI,Helvetica,Arial,"Apple Color Emoji","Twemoji Country Flags",sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:2.2vw 2.6vw;gap:1.6vw}
 .bar{display:flex;align-items:center;justify-content:space-between}
 .br{display:flex;align-items:center;gap:1vw}.logo{width:6.4vw;height:5.4vw;background:#F5F2E9;border-radius:.9vw;padding:.35vw .5vw;flex:none}
 .bn{font-size:1.25vw;letter-spacing:.2em;color:#D4AF37;font-weight:800}.bt{font-size:2.1vw;font-weight:800;letter-spacing:.02em;white-space:nowrap}
